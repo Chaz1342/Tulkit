@@ -203,6 +203,31 @@ class WslTests(TempFolder):
             self.assertIn("wsl --install", installer.explain(self.tool))
 
 
+class ToolScreenTests(TempFolder):
+    tool = {"name": "x", "binary": "x", "url": "https://example.com",
+            "desc": "d", "category": "web", "install": {"pipx": "x"}}
+
+    def screen(self, ready):
+        output = io.StringIO()
+        with mock.patch.object(banner, "BANNER_FILE", self.dir / "b.json"), \
+                mock.patch.object(scan, "available", return_value=ready), \
+                mock.patch("builtins.input", return_value="0"), \
+                contextlib.redirect_stdout(output):
+            menu.Menu(lambda: ({"x": self.tool}, [], ["web"])).tool("x")
+        return output.getvalue()
+
+    def test_install_is_offered_when_missing(self):
+        text = self.screen(ready=False)
+        self.assertIn("[1] Install", text)
+        self.assertIn("[2] Run", text)
+
+    def test_install_is_hidden_when_installed(self):
+        text = self.screen(ready=True)
+        self.assertNotIn("Install", text)
+        self.assertIn("[1] Run", text)
+        self.assertIn("[2] Open website", text)
+
+
 class MenuTests(unittest.TestCase):
     def drive(self, keys):
         saved = banner.BANNER_FILE
@@ -218,7 +243,7 @@ class MenuTests(unittest.TestCase):
     def test_walk_through_every_screen(self):
         result = self.drive("1\nn\np\n0\ns\nport scanner nmap\n1\n0\n0\nd\n\nb\n99\nzz\n0\n")
         self.assertEqual(result.returncode, 0, result.stderr)
-        for text in ("CATEGORIES", "SEARCH: port scanner nmap", "DOCTOR", "[3] Open website"):
+        for text in ("CATEGORIES", "SEARCH: port scanner nmap", "DOCTOR", "Open website"):
             self.assertIn(text, result.stdout)
 
     def test_end_of_input_exits_cleanly(self):

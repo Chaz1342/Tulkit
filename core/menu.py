@@ -126,29 +126,33 @@ class Menu:
             self.header(tool["name"])
             print(fit(f"  {tool['desc']}"))
             print(f"  Category:  {tool['category']}")
-            actions = {}
+            options = []
             if local:
                 print(f"  File:      {tool['path']}\n")
-                actions["1"] = ("Run", self.launch)
+                options.append(("Run", self.launch))
             else:
-                command = installer.plan(tool)
                 print(f"  Website:   {tool['url']}")
                 print(f"  Status:    {'ready' if ready else 'not found'}")
-                if command:
-                    how = " ".join(command)
-                elif wsl.needed(tool):
-                    how = "needs WSL (choose Install for steps)"
-                elif not tool["install"]:
-                    how = "manual, see website"
-                else:
-                    how = "installer missing (choose Install for help)"
-                print(f"  Install:   {how}\n")
-                actions["1"] = ("Install", installer.install)
-                actions["2"] = ("Run", self.launch)
-                actions["3"] = ("Open website", open_site)
+                if not ready:
+                    command = installer.plan(tool)
+                    if command:
+                        how = " ".join(command)
+                    elif wsl.needed(tool):
+                        how = "needs WSL (choose Install for steps)"
+                    elif not tool["install"]:
+                        how = "manual, see website"
+                    else:
+                        how = "installer missing (choose Install for help)"
+                    print(f"  Install:   {how}")
+                    options.append(("Install", installer.install))
+                print()
+                options.append(("Run", self.launch))
+                options.append(("Open website", open_site))
                 if wsl.needed(tool) and ready:
-                    actions["4"] = ("Run with sudo (some tools need it)",
-                                    self.launch_admin)
+                    options.append(("Run with sudo (some tools need it)",
+                                    self.launch_admin))
+            # Number whatever is on offer, so there are never gaps.
+            actions = {str(n): option for n, option in enumerate(options, 1)}
             for key, (label, _) in actions.items():
                 print(f"  [{key}] {label}")
             print("  [0] Back")
