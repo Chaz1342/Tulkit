@@ -1,0 +1,17 @@
+# name | command | install (manager:package, or -) | url | description
+semgrep|semgrep|pipx:semgrep|https://github.com/semgrep/semgrep|Static analysis
+bandit|bandit|pipx:bandit|https://github.com/PyCQA/bandit|Python security linter
+pip-audit|pip-audit|pipx:pip-audit|https://github.com/pypa/pip-audit|Python dependency audit
+gitleaks|gitleaks|winget:Gitleaks.Gitleaks|https://github.com/gitleaks/gitleaks|Secret scanning
+trufflehog|trufflehog|-|https://github.com/trufflesecurity/trufflehog|Secret scanning
+gosec|gosec|go:github.com/securego/gosec/v2/cmd/gosec@latest|https://github.com/securego/gosec|Go security checker
+govulncheck|govulncheck|go:golang.org/x/vuln/cmd/govulncheck@latest|https://go.dev/security/vuln/|Go vulnerability check
+osv-scanner|osv-scanner|go:github.com/google/osv-scanner/v2/cmd/osv-scanner@latest,winget:Google.OSVScanner|https://github.com/google/osv-scanner|Dependency vulnerability scanner
+detect-secrets|detect-secrets|pipx:detect-secrets|https://github.com/Yelp/detect-secrets|Secret detection
+guarddog|guarddog|pipx:guarddog|https://github.com/DataDog/guarddog|Find malicious packages
+njsscan|njsscan|pipx:njsscan|https://github.com/ajinabraham/njsscan|Node.js static analysis
+flawfinder|flawfinder|pipx:flawfinder|https://github.com/david-a-wheeler/flawfinder|C and C++ static analysis
+cve-bin-tool|cve-bin-tool|pipx:cve-bin-tool|https://github.com/intel/cve-bin-tool|Find known CVEs in binaries
+slither|slither|pipx:slither-analyzer|https://github.com/crytic/slither|Smart contract analysis
+cppcheck|cppcheck|apt:cppcheck|https://cppcheck.sourceforge.io|C and C++ static analysis
+shellcheck|shellcheck|apt:shellcheck|https://www.shellcheck.net|Shell script analysis

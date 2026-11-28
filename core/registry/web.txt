@@ -1,0 +1,26 @@
+# name | command | install (manager:package, or -) | url | description
+zaproxy|zaproxy|winget:ZAP.ZAP|https://www.zaproxy.org|Web app scanner and proxy
+mitmproxy|mitmproxy|pipx:mitmproxy,winget:mitmproxy.mitmproxy|https://mitmproxy.org|Intercepting proxy
+nikto|nikto|apt:nikto|https://github.com/sullo/nikto|Web server scanner
+nuclei|nuclei|go:github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest|https://github.com/projectdiscovery/nuclei|Template-based vulnerability scanner
+sqlmap|sqlmap|pipx:sqlmap|https://sqlmap.org|SQL injection testing
+ffuf|ffuf|go:github.com/ffuf/ffuf/v2@latest,winget:ffuf.ffuf|https://github.com/ffuf/ffuf|Web fuzzer
+gobuster|gobuster|go:github.com/OJ/gobuster/v3@latest|https://github.com/OJ/gobuster|Directory and DNS brute forcing
+feroxbuster|feroxbuster|winget:epi052.feroxbuster|https://github.com/epi052/feroxbuster|Content discovery
+dirsearch|dirsearch|pipx:dirsearch|https://github.com/maurosoria/dirsearch|Web path scanner
+wfuzz|wfuzz|apt:wfuzz|https://github.com/xmendez/wfuzz|Web fuzzer
+whatweb|whatweb|apt:whatweb|https://github.com/urbanadventurer/WhatWeb|Web technology fingerprinting
+wafw00f|wafw00f|pipx:wafw00f|https://github.com/EnableSecurity/wafw00f|Firewall detection
+wpscan|wpscan|-|https://github.com/wpscanteam/wpscan|WordPress scanner
+katana|katana|go:github.com/projectdiscovery/katana/cmd/katana@latest|https://github.com/projectdiscovery/katana|Web crawler
+sslscan|sslscan|apt:sslscan|https://github.com/rbsec/sslscan|TLS configuration scanner
+sslyze|sslyze|pipx:sslyze|https://github.com/nabla-c0d3/sslyze|TLS analyzer
+testssl|testssl|apt:testssl.sh|https://testssl.sh|TLS testing script
+dalfox|dalfox|-|https://github.com/hahwul/dalfox|XSS scanner
+hakrawler|hakrawler|go:github.com/hakluke/hakrawler@latest|https://github.com/hakluke/hakrawler|Web crawler
+httprobe|httprobe|go:github.com/tomnomnom/httprobe@latest|https://github.com/tomnomnom/httprobe|Find live web servers
+interactsh|interactsh-client|go:github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest|https://github.com/projectdiscovery/interactsh|Out-of-band interaction testing
+arjun|arjun|pipx:arjun|https://github.com/s0md3v/Arjun|HTTP parameter discovery
+wapiti|wapiti|pipx:wapiti3|https://github.com/wapiti-scanner/wapiti|Web vulnerability scanner
+uro|uro|pipx:uro|https://github.com/s0md3v/uro|Clean up URL lists
+droopescan|droopescan|pipx:droopescan|https://github.com/SamJoan/droopescan|CMS scanner

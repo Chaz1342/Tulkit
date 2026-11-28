@@ -1,0 +1,27 @@
+# name | command | install (manager:package, or -) | url | description
+ghidra|ghidra|-|https://github.com/NationalSecurityAgency/ghidra|Reverse engineering suite
+radare2|r2|-|https://github.com/radareorg/radare2|Reverse engineering framework
+rizin|rizin|winget:Rizin.Rizin|https://rizin.re|Reverse engineering framework
+gdb|gdb|apt:gdb|https://www.sourceware.org/gdb/|Debugger
+strace|strace|apt:strace|https://strace.io|System call tracer
+ltrace|ltrace|apt:ltrace|https://ltrace.org|Library call tracer
+apktool|apktool|apt:apktool|https://apktool.org|Android APK decoding
+jadx|jadx|-|https://github.com/skylot/jadx|Android decompiler
+yara|yara|apt:yara,winget:VirusTotal.YARA|https://virustotal.github.io/yara/|Malware pattern matching
+capa|capa|pipx:flare-capa|https://github.com/mandiant/capa|Identify binary capabilities
+frida|frida|pipx:frida-tools|https://frida.re|Dynamic instrumentation
+cutter|cutter|winget:Rizin.Cutter|https://cutter.re|Reverse engineering GUI
+x64dbg|x64dbg|winget:x64dbg.x64dbg|https://x64dbg.com|Windows debugger
+imhex|imhex|winget:WerWolv.ImHex|https://github.com/WerWolv/ImHex|Hex editor for reverse engineers
+detect-it-easy|die|winget:horsicq.DIE-engine|https://github.com/horsicq/Detect-It-Easy|Identify file types and packers
+upx|upx-ucl|apt:upx-ucl|https://upx.github.io|Executable packer and unpacker
+checksec|checksec|apt:checksec|https://github.com/slimm609/checksec|Binary protection check
+valgrind|valgrind|apt:valgrind|https://valgrind.org|Memory analysis
+nasm|nasm|apt:nasm|https://www.nasm.us|Assembler
+patchelf|patchelf|apt:patchelf|https://github.com/NixOS/patchelf|Edit ELF binaries
+afl++|afl-fuzz|apt:afl++|https://github.com/AFLplusplus/AFLplusplus|Fuzzer
+floss|floss|pipx:flare-floss|https://github.com/mandiant/flare-floss|Extract hidden strings
+ropper|ropper|pipx:ropper|https://github.com/sashs/Ropper|Binary gadget finder
+androguard|androguard|pipx:androguard|https://github.com/androguard/androguard|Android app analysis
+quark|quark|pipx:quark-engine|https://github.com/ev-flow/quark-engine|Android malware analysis
+yara-x|yr|winget:VirusTotal.YARA-X|https://github.com/VirusTotal/yara-x|Rewrite of YARA

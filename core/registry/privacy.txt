@@ -1,0 +1,13 @@
+# name | command | install (manager:package, or -) | url | description
+openvpn|openvpn|apt:openvpn,winget:OpenVPNTechnologies.OpenVPN|https://openvpn.net/community/|VPN client and server
+wireguard|wg|apt:wireguard-tools,winget:WireGuard.WireGuard|https://www.wireguard.com|Modern VPN
+tor|tor|apt:tor|https://www.torproject.org|Anonymity network daemon
+proxychains|proxychains4|apt:proxychains4|https://github.com/rofl0r/proxychains-ng|Route programs through proxies
+macchanger|macchanger|apt:macchanger|https://github.com/alobbs/macchanger|Change MAC addresses
+mat2|mat2|apt:mat2|https://0xacab.org/jvoisin/mat2|Remove file metadata
+gnupg|gpg|apt:gnupg,winget:GnuPG.GnuPG|https://gnupg.org|Encryption and signing
+age|age|apt:age,winget:FiloSottile.age|https://github.com/FiloSottile/age|Simple file encryption
+veracrypt|veracrypt|winget:IDRIX.VeraCrypt|https://veracrypt.io|Disk encryption
+cryptsetup|cryptsetup|apt:cryptsetup|https://gitlab.com/cryptsetup/cryptsetup|Linux disk encryption
+cryptomator|cryptomator|winget:Cryptomator.Cryptomator|https://cryptomator.org|Encrypt cloud files
+cosign|cosign|go:github.com/sigstore/cosign/v3/cmd/cosign@latest,winget:Sigstore.Cosign|https://github.com/sigstore/cosign|Sign and verify artifacts

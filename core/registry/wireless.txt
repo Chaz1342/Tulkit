@@ -1,0 +1,12 @@
+# name | command | install (manager:package, or -) | url | description
+aircrack-ng|aircrack-ng|apt:aircrack-ng|https://www.aircrack-ng.org|Wi-Fi security auditing
+kismet|kismet|-|https://www.kismetwireless.net|Wireless monitoring
+reaver|reaver|apt:reaver|https://github.com/t6x/reaver-wps-fork-t6x|WPS auditing
+hcxdumptool|hcxdumptool|apt:hcxdumptool|https://github.com/ZerBea/hcxdumptool|Wi-Fi capture
+hcxtools|hcxpcapngtool|apt:hcxtools|https://github.com/ZerBea/hcxtools|Capture conversion
+iw|iw|apt:iw|https://wireless.docs.kernel.org|Wireless interface config
+wavemon|wavemon|apt:wavemon|https://github.com/uoaerg/wavemon|Wireless monitor
+horst|horst|apt:horst|https://github.com/br101/horst|Wireless analyzer
+cowpatty|cowpatty|apt:cowpatty|https://github.com/joswr1ght/cowpatty|WPA password auditing
+bluetoothctl|bluetoothctl|apt:bluez|https://www.bluez.org|Bluetooth management
+rfkill|rfkill|apt:rfkill|https://wireless.docs.kernel.org/en/latest/en/users/documentation/rfkill.html|Enable or disable radios

@@ -1,0 +1,28 @@
+# name | command | install (manager:package, or -) | url | description
+nmap|nmap|apt:nmap,winget:Insecure.Nmap|https://nmap.org|Port and service scanner
+masscan|masscan|apt:masscan|https://github.com/robertdavidgraham/masscan|Fast port scanner
+naabu|naabu|go:github.com/projectdiscovery/naabu/v2/cmd/naabu@latest|https://github.com/projectdiscovery/naabu|Port scanner in Go
+wireshark|wireshark|apt:wireshark,winget:WiresharkFoundation.Wireshark|https://www.wireshark.org|Packet analyzer GUI
+tshark|tshark|apt:tshark|https://www.wireshark.org|Packet analyzer CLI
+tcpdump|tcpdump|apt:tcpdump|https://www.tcpdump.org|Packet capture
+ngrep|ngrep|apt:ngrep|https://github.com/jpr5/ngrep|Grep for network traffic
+netcat|nc|apt:netcat-openbsd|https://man.openbsd.org/nc.1|Read and write network connections
+socat|socat|apt:socat|https://repo.or.cz/socat.git|Data relay
+arp-scan|arp-scan|apt:arp-scan|https://github.com/royhills/arp-scan|LAN host discovery
+netdiscover|netdiscover|apt:netdiscover|https://github.com/netdiscover-scanner/netdiscover|ARP reconnaissance
+hping3|hping3|apt:hping3|https://github.com/antirez/hping|Packet crafting
+mtr|mtr|apt:mtr|https://github.com/traviscross/mtr|Traceroute and ping
+iperf3|iperf3|apt:iperf3,winget:ar51an.iPerf3|https://github.com/esnet/iperf|Bandwidth testing
+scapy|scapy|pipx:scapy|https://scapy.net|Packet manipulation
+fping|fping|apt:fping|https://fping.org|Ping many hosts
+nbtscan|nbtscan|apt:nbtscan|https://github.com/resurrecting-open-source-projects/nbtscan|NetBIOS name scanner
+onesixtyone|onesixtyone|apt:onesixtyone|https://github.com/trailofbits/onesixtyone|SNMP scanner
+ike-scan|ike-scan|apt:ike-scan|https://github.com/royhills/ike-scan|IPsec VPN discovery
+snmpwalk|snmpwalk|apt:snmp|https://www.net-snmp.org|SNMP queries
+ncat|ncat|apt:ncat|https://nmap.org/ncat/|Nmap's netcat
+iftop|iftop|apt:iftop|https://pdw.ex-parrot.com/iftop/|Bandwidth by connection
+nethogs|nethogs|apt:nethogs|https://github.com/raboof/nethogs|Bandwidth by process
+zmap|zmap|apt:zmap|https://zmap.io|Internet-scale scanner
+zgrab2|zgrab2|go:github.com/zmap/zgrab2/cmd/zgrab2@latest|https://github.com/zmap/zgrab2|Application layer scanner
+mapcidr|mapcidr|go:github.com/projectdiscovery/mapcidr/cmd/mapcidr@latest|https://github.com/projectdiscovery/mapcidr|CIDR utilities
+ssh-audit|ssh-audit|pipx:ssh-audit|https://github.com/jtesta/ssh-audit|SSH configuration audit

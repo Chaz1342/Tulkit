@@ -1,0 +1,34 @@
+# name | command | install (manager:package, or -) | url | description
+lynis|lynis|apt:lynis|https://cisofy.com/lynis/|System hardening audit
+clamav|clamscan|apt:clamav,winget:Cisco.ClamAV|https://www.clamav.net|Antivirus scanner
+rkhunter|rkhunter|apt:rkhunter|https://rkhunter.sourceforge.net|Rootkit scanner
+chkrootkit|chkrootkit|apt:chkrootkit|https://www.chkrootkit.org|Rootkit scanner
+suricata|suricata|apt:suricata|https://suricata.io|Intrusion detection and prevention
+snort|snort|-|https://www.snort.org|Intrusion detection
+zeek|zeek|-|https://zeek.org|Network security monitoring
+fail2ban|fail2ban-client|apt:fail2ban|https://github.com/fail2ban/fail2ban|Ban abusive IPs
+ufw|ufw|apt:ufw|https://launchpad.net/ufw|Simple firewall
+aide|aide|apt:aide|https://aide.github.io|File integrity monitoring
+osquery|osqueryi|winget:osquery.osquery|https://osquery.io|Query system state with SQL
+sigma-cli|sigma|pipx:sigma-cli|https://github.com/SigmaHQ/sigma-cli|Detection rule converter
+openvas|gvm-start|-|https://www.openvas.org|Vulnerability management
+openscap|oscap|apt:openscap-scanner|https://www.open-scap.org|Compliance scanning
+tripwire|tripwire|apt:tripwire|https://github.com/Tripwire/tripwire-open-source|File integrity monitoring
+auditd|auditctl|apt:auditd|https://github.com/linux-audit/audit-userspace|Linux audit system
+apparmor-utils|aa-status|apt:apparmor|https://apparmor.net|Application confinement
+firejail|firejail|apt:firejail|https://github.com/netblue30/firejail|Application sandbox
+usbguard|usbguard|apt:usbguard|https://usbguard.github.io|USB device control
+nftables|nft|apt:nftables|https://nftables.org|Linux firewall
+logwatch|logwatch|apt:logwatch|https://sourceforge.net/projects/logwatch/|Log summaries
+debsecan|debsecan|apt:debsecan|https://wiki.debian.org/DebianSecurity/debsecan|Debian vulnerability check
+debsums|debsums|apt:debsums|https://packages.debian.org/debsums|Verify installed packages
+unhide|unhide|apt:unhide|https://github.com/YJesus/Unhide|Find hidden processes
+psad|psad|apt:psad|https://github.com/mrash/psad|Detect port scans
+sysmon|Sysmon|winget:Microsoft.Sysinternals.Sysmon|https://learn.microsoft.com/sysinternals/downloads/sysmon|Windows activity logging (free, closed source)
+autoruns|Autoruns|winget:Microsoft.Sysinternals.Autoruns|https://learn.microsoft.com/sysinternals/downloads/autoruns|Windows startup items (free, closed source)
+procmon|Procmon|winget:Microsoft.Sysinternals.ProcessMonitor|https://learn.microsoft.com/sysinternals/downloads/procmon|Windows process monitor (free, closed source)
+procexp|procexp|winget:Microsoft.Sysinternals.ProcessExplorer|https://learn.microsoft.com/sysinternals/downloads/process-explorer|Windows process explorer (free, closed source)
+tcpview|tcpview|winget:Microsoft.Sysinternals.TCPView|https://learn.microsoft.com/sysinternals/downloads/tcpview|Windows connections viewer (free, closed source)
+sigcheck|sigcheck|winget:Microsoft.Sysinternals.Sigcheck|https://learn.microsoft.com/sysinternals/downloads/sigcheck|Check file signatures (free, closed source)
+simplewall|simplewall|winget:Henry++.simplewall|https://github.com/henrypp/simplewall|Windows firewall front end
+portmaster|portmaster|winget:Safing.Portmaster|https://safing.io|Application firewall

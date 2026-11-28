@@ -1,0 +1,25 @@
+# name | command | install (manager:package, or -) | url | description
+volatility3|vol|pipx:volatility3|https://github.com/volatilityfoundation/volatility3|Memory forensics
+sleuthkit|fls|apt:sleuthkit|https://www.sleuthkit.org|Disk forensics
+autopsy|autopsy|winget:SleuthKit.Autopsy|https://www.autopsy.com|Forensics GUI
+binwalk|binwalk|apt:binwalk|https://github.com/ReFirmLabs/binwalk|Firmware analysis
+foremost|foremost|apt:foremost|https://foremost.sourceforge.net|File carving
+scalpel|scalpel|apt:scalpel|https://github.com/sleuthkit/scalpel|File carving
+testdisk|testdisk|apt:testdisk,winget:CGSecurity.TestDisk|https://www.cgsecurity.org|Partition and file recovery
+exiftool|exiftool|apt:libimage-exiftool-perl,winget:OliverBetz.ExifTool|https://exiftool.org|Metadata reader
+dc3dd|dc3dd|apt:dc3dd|https://sourceforge.net/projects/dc3dd/|Forensic disk imaging
+ddrescue|ddrescue|apt:gddrescue|https://www.gnu.org/software/ddrescue/|Data recovery
+steghide|steghide|apt:steghide|https://steghide.sourceforge.net|Steganography tool
+oletools|olevba|pipx:oletools|https://github.com/decalage2/oletools|Office document analysis
+bulk-extractor|bulk_extractor|-|https://github.com/simsong/bulk_extractor|Extract artifacts from images
+ssdeep|ssdeep|apt:ssdeep|https://ssdeep-project.github.io/ssdeep/|Fuzzy hashing
+hashdeep|hashdeep|apt:hashdeep|https://github.com/jessek/hashdeep|Recursive hashing
+pffexport|pffexport|apt:pff-tools|https://github.com/libyal/libpff|Outlook file extraction
+evtxexport|evtxexport|apt:libevtx-utils|https://github.com/libyal/libevtx|Windows event log export
+ewfacquire|ewfacquire|apt:ewf-tools|https://github.com/libyal/libewf|Expert Witness disk images
+dcfldd|dcfldd|apt:dcfldd|https://github.com/resurrecting-open-source-projects/dcfldd|Forensic dd
+xxd|xxd|apt:xxd|https://github.com/vim/vim|Hex dump
+sqlitebrowser|sqlitebrowser|apt:sqlitebrowser,winget:DBBrowserForSQLite.DBBrowserForSQLite|https://sqlitebrowser.org|Inspect SQLite databases
+mvt|mvt-android|pipx:mvt|https://github.com/mvt-project/mvt|Mobile spyware forensics
+plaso|log2timeline|-|https://github.com/log2timeline/plaso|Timeline generation
+hxd|HxD|winget:MHNexus.HxD|https://mh-nexus.de/en/hxd/|Hex editor (free, closed source)

@@ -1,0 +1,31 @@
+# name | command | install (manager:package, or -) | url | description
+amass|amass|-|https://github.com/owasp-amass/amass|Attack surface mapping
+subfinder|subfinder|go:github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest|https://github.com/projectdiscovery/subfinder|Passive subdomain discovery
+httpx|httpx|go:github.com/projectdiscovery/httpx/cmd/httpx@latest|https://github.com/projectdiscovery/httpx|HTTP probing
+dnsx|dnsx|go:github.com/projectdiscovery/dnsx/cmd/dnsx@latest|https://github.com/projectdiscovery/dnsx|DNS toolkit
+theharvester|theHarvester|-|https://github.com/laramies/theHarvester|Email and domain OSINT
+sherlock|sherlock|pipx:sherlock-project|https://github.com/sherlock-project/sherlock|Find usernames across sites
+recon-ng|recon-ng|-|https://github.com/lanmaster53/recon-ng|OSINT framework
+dnsrecon|dnsrecon|apt:dnsrecon|https://github.com/darkoperator/dnsrecon|DNS enumeration
+whois|whois|apt:whois|https://github.com/rfc1036/whois|Domain registration lookup
+dig|dig|apt:bind9-dnsutils|https://www.isc.org/bind/|DNS queries
+gau|gau|go:github.com/lc/gau/v2/cmd/gau@latest|https://github.com/lc/gau|Fetch known URLs
+tlsx|tlsx|go:github.com/projectdiscovery/tlsx/cmd/tlsx@latest|https://github.com/projectdiscovery/tlsx|TLS certificate data collection
+uncover|uncover|go:github.com/projectdiscovery/uncover/cmd/uncover@latest|https://github.com/projectdiscovery/uncover|Query exposed-host search engines
+asnmap|asnmap|go:github.com/projectdiscovery/asnmap/cmd/asnmap@latest|https://github.com/projectdiscovery/asnmap|Map networks by ASN
+alterx|alterx|go:github.com/projectdiscovery/alterx/cmd/alterx@latest|https://github.com/projectdiscovery/alterx|Subdomain wordlist generator
+shuffledns|shuffledns|go:github.com/projectdiscovery/shuffledns/cmd/shuffledns@latest|https://github.com/projectdiscovery/shuffledns|DNS resolving at scale
+puredns|puredns|go:github.com/d3mondev/puredns/v2@latest|https://github.com/d3mondev/puredns|Domain resolver and brute forcer
+assetfinder|assetfinder|go:github.com/tomnomnom/assetfinder@latest|https://github.com/tomnomnom/assetfinder|Find related domains
+waybackurls|waybackurls|go:github.com/tomnomnom/waybackurls@latest|https://github.com/tomnomnom/waybackurls|URLs from the Wayback Machine
+gowitness|gowitness|go:github.com/sensepost/gowitness@latest|https://github.com/sensepost/gowitness|Website screenshots
+dnstwist|dnstwist|pipx:dnstwist|https://github.com/elceef/dnstwist|Find lookalike domains
+maigret|maigret|pipx:maigret|https://github.com/soxoj/maigret|Username search
+holehe|holehe|pipx:holehe|https://github.com/megadose/holehe|Check where an email is registered
+h8mail|h8mail|pipx:h8mail|https://github.com/khast3x/h8mail|Email breach lookup
+shodan|shodan|pipx:shodan|https://github.com/achillean/shodan-python|Shodan command line client
+censys|censys|pipx:censys|https://github.com/censys/censys-python|Censys command line client
+waymore|waymore|pipx:waymore|https://github.com/xnl-h4ck3r/waymore|Archived URL collection
+dnsgen|dnsgen|pipx:dnsgen|https://github.com/AlephNullSK/dnsgen|DNS name permutations
+fierce|fierce|pipx:fierce|https://github.com/mschwager/fierce|DNS reconnaissance
+host|host|apt:bind9-host|https://www.isc.org/bind/|Simple DNS lookup

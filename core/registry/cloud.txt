@@ -1,0 +1,11 @@
+# name | command | install (manager:package, or -) | url | description
+trivy|trivy|winget:AquaSecurity.Trivy|https://github.com/aquasecurity/trivy|Container and IaC scanner
+grype|grype|winget:Anchore.Grype|https://github.com/anchore/grype|Container vulnerability scanner
+syft|syft|winget:Anchore.Syft|https://github.com/anchore/syft|SBOM generator
+prowler|prowler|pipx:prowler|https://github.com/prowler-cloud/prowler|Cloud security audit
+scoutsuite|scout|pipx:scoutsuite|https://github.com/nccgroup/ScoutSuite|Multi-cloud audit
+checkov|checkov|pipx:checkov|https://github.com/bridgecrewio/checkov|IaC scanner
+kube-bench|kube-bench|-|https://github.com/aquasecurity/kube-bench|Kubernetes CIS checks
+policy-sentry|policy_sentry|pipx:policy-sentry|https://github.com/salesforce/policy_sentry|AWS least privilege policies
+cloudsplaining|cloudsplaining|pipx:cloudsplaining|https://github.com/salesforce/cloudsplaining|AWS IAM assessment
+trailscraper|trailscraper|pipx:trailscraper|https://github.com/flosell/trailscraper|CloudTrail analysis

@@ -1,0 +1,191 @@
+import contextlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "core"))
+
+import banner  # noqa: E402
+import installer  # noqa: E402
+import menu  # noqa: E402
+import scan  # noqa: E402
+import tulkit  # noqa: E402
+
+WINDOWS = os.name == "nt"
+
+
+class TempFolder(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.dir = Path(temp.name)
+
+    def write(self, relative, text):
+        path = self.dir / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def scan(self, tools=None):
+        tools = {} if tools is None else tools
+        with mock.patch.object(scan, "TOOLS_DIR", self.dir):
+            categories = scan.add_local(tools)
+        return tools, categories
+
+
+class CatalogTests(unittest.TestCase):
+    def test_catalog_is_valid(self):
+        tools, errors = tulkit.load()
+        self.assertEqual(errors, [])
+        self.assertTrue(tools)
+
+    def test_readme_count_is_current(self):
+        tools, _ = tulkit.load()
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn(f"{len(tools)} tools", readme)
+
+    def test_every_category_has_a_folder(self):
+        for path in tulkit.REGISTRY.glob("*.txt"):
+            self.assertTrue((ROOT / "tools" / path.stem).is_dir(), path.stem)
+
+    def test_search_needs_every_word(self):
+        tool = {"name": "nmap", "category": "network", "desc": "Port scanner"}
+        self.assertTrue(menu.matches(tool, "PORT network"))
+        self.assertFalse(menu.matches(tool, "port web"))
+
+
+class CatalogErrorTests(TempFolder):
+    def test_bad_lines_are_rejected(self):
+        self.write("x.txt", "\n".join([
+            "a|a|apt:--force|https://example.com|d",
+            "b|../b|-|https://example.com|d",
+            "c|c|-|http://example.com|d",
+            "d|d",
+        ]))
+        with mock.patch.object(tulkit, "REGISTRY", self.dir):
+            tools, errors = tulkit.load()
+        self.assertEqual(tools, {})
+        self.assertEqual(len(errors), 4)
+
+
+class ScanTests(TempFolder):
+    def test_finds_files_folders_and_descriptions(self):
+        self.write("Web/say hi.py", "# desc: Says hi\nprint('hi')\n")
+        self.write("web/multi/main.py", "print()\n")
+        self.write("web/_private.py", "print()\n")
+        self.write("web/notes.txt", "no\n")
+        tools, categories = self.scan()
+        self.assertEqual(sorted(tools), ["multi", "say hi"])
+        self.assertEqual(tools["say hi"]["desc"], "Says hi")
+        self.assertIn("web", categories)
+
+    def test_local_file_does_not_replace_catalog_tool(self):
+        self.write("web/nmap.py", "print()\n")
+        tools, _ = self.scan({"nmap": {"name": "nmap"}})
+        self.assertEqual(tools["nmap"], {"name": "nmap"})
+        self.assertIn("web/nmap.py", tools)
+
+    def test_missing_folder(self):
+        with mock.patch.object(scan, "TOOLS_DIR", self.dir / "nope"):
+            self.assertEqual(scan.add_local({}), set())
+
+    def check_arguments(self, name, script):
+        self.write(f"web/{name}", script)
+        tools, _ = self.scan()
+        tool = next(iter(tools.values()))
+        for args in (["one", "two words"], 'one "two words"'):
+            self.assertEqual(scan.launch(tool, args), 0)
+            output = (tool["path"].parent / "out.txt").read_text()
+            self.assertIn("one", output)
+            self.assertIn("two words", output)
+
+    def test_python_arguments(self):
+        self.check_arguments(
+            "my tool.py",
+            "import sys\nopen('out.txt', 'w').write('|'.join(sys.argv[1:]))\n")
+
+    @unittest.skipUnless(WINDOWS, "Windows only")
+    def test_batch_arguments(self):
+        self.check_arguments(
+            "my tool & co.bat", '@echo off\r\necho %1 %2> out.txt\r\n')
+
+    @unittest.skipIf(WINDOWS, "Linux only")
+    def test_shell_arguments(self):
+        self.check_arguments("my tool.sh", 'echo "$1|$2" > out.txt\n')
+
+    def test_bad_quotes_do_not_crash(self):
+        if WINDOWS:
+            self.skipTest("Windows passes the text through")
+        self.write("web/a.py", "print()\n")
+        tools, _ = self.scan()
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(scan.launch(tools["a"], '"open'), 1)
+
+
+class BannerTests(TempFolder):
+    def test_style_is_saved_once_and_recovers(self):
+        path = self.dir / "banner.json"
+        with mock.patch.object(banner, "BANNER_FILE", path):
+            first = banner.load()
+            self.assertEqual(banner.load(), first)
+            path.write_text("broken")
+            repaired = banner.load()
+            self.assertEqual(json.loads(path.read_text()), repaired)
+
+    def test_fits_the_window(self):
+        for style in banner.STYLES:
+            cfg = {"fill": "#", "color": "red", "style": style}
+            for columns in (30, 50, 80, 120):
+                art = banner.render(cfg, columns)
+                self.assertLess(max(map(len, art.splitlines())), columns)
+
+
+class InstallerTests(unittest.TestCase):
+    tool = {"name": "x", "binary": "x", "url": "https://example.com",
+            "install": {"go": "example.com/x@latest", "pipx": "x"}}
+
+    def test_prefers_pipx_over_go(self):
+        with mock.patch.object(installer.shutil, "which", lambda n: n):
+            self.assertEqual(installer.plan(self.tool), ["pipx", "install", "x"])
+
+    def test_nothing_runs_without_a_yes(self):
+        with mock.patch.object(installer, "plan", return_value=["fake"]), \
+                mock.patch("builtins.input", return_value=""), \
+                mock.patch.object(installer.subprocess, "call") as call, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(installer.install(self.tool), 1)
+        call.assert_not_called()
+
+
+class MenuTests(unittest.TestCase):
+    def drive(self, keys):
+        saved = banner.BANNER_FILE
+        existed = saved.exists()
+        try:
+            return subprocess.run(
+                [sys.executable, str(ROOT / "core" / "tulkit.py")], input=keys,
+                capture_output=True, text=True, timeout=120)
+        finally:
+            if not existed and saved.exists():
+                saved.unlink()
+
+    def test_walk_through_every_screen(self):
+        result = self.drive("1\nn\np\n0\ns\nport scanner nmap\n1\n0\n0\nd\n\nb\n99\nzz\n0\n")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for text in ("CATEGORIES", "SEARCH: port scanner nmap", "DOCTOR", "[3] Open website"):
+            self.assertIn(text, result.stdout)
+
+    def test_end_of_input_exits_cleanly(self):
+        result = self.drive("")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
