@@ -1,0 +1,28 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Ubuntu is pinned because newer images have no Python 3.9 build.
+        os: [ubuntu-24.04, windows-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python core/tulkit.py validate
+      - run: python -m unittest discover -s tests -v
+      - name: Windows launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call tulkit.bat --version
+          if errorlevel 1 exit 1
+          echo 0| call tulkit.bat
+      - name: Linux launcher
+        if: runner.os == 'Linux'
+        run: sh tulkit.sh --version

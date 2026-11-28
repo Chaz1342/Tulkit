@@ -13,8 +13,9 @@ from pathlib import Path
 import installer
 import menu
 import scan
+import wsl
 
-VERSION = "1.0.0"
+VERSION = "1.2.0"
 REGISTRY = Path(__file__).resolve().parent / "registry"
 # Names must start with a letter or digit, so entries can't smuggle in options.
 SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+/@-]*$")
@@ -64,6 +65,7 @@ def load_all():
         categories |= scan.add_local(tools)
     except OSError as error:
         errors.append(f"Could not scan the tools folder: {error}")
+    wsl.prime(tools.values())
     return tools, errors, sorted(categories)
 
 

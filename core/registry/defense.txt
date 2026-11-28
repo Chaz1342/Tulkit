@@ -3,7 +3,7 @@ lynis|lynis|apt:lynis|https://cisofy.com/lynis/|System hardening audit
 clamav|clamscan|apt:clamav,winget:Cisco.ClamAV|https://www.clamav.net|Antivirus scanner
 rkhunter|rkhunter|apt:rkhunter|https://rkhunter.sourceforge.net|Rootkit scanner
 chkrootkit|chkrootkit|apt:chkrootkit|https://www.chkrootkit.org|Rootkit scanner
-suricata|suricata|apt:suricata|https://suricata.io|Intrusion detection and prevention
+suricata|suricata|apt:suricata,winget:OISF.Suricata|https://suricata.io|Intrusion detection and prevention
 snort|snort|-|https://www.snort.org|Intrusion detection
 zeek|zeek|-|https://zeek.org|Network security monitoring
 fail2ban|fail2ban-client|apt:fail2ban|https://github.com/fail2ban/fail2ban|Ban abusive IPs

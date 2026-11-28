@@ -17,6 +17,7 @@ import installer  # noqa: E402
 import menu  # noqa: E402
 import scan  # noqa: E402
 import tulkit  # noqa: E402
+import wsl  # noqa: E402
 
 WINDOWS = os.name == "nt"
 
@@ -162,6 +163,44 @@ class InstallerTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(installer.install(self.tool), 1)
         call.assert_not_called()
+
+
+@unittest.skipIf(WINDOWS, "uses a stand-in for wsl.exe that needs a Linux shell")
+class WslTests(TempFolder):
+    """Pretend to be Windows, with a fake wsl command that runs on this system."""
+
+    tool = {"name": "t", "binary": "true", "url": "https://example.com",
+            "category": "x", "install": {"apt": "coreutils"}}
+    missing = dict(tool, binary="no-such-program-here")
+
+    def setUp(self):
+        super().setUp()
+        fake = self.write("fake_wsl.py", "import subprocess, sys\n"
+                          "sys.exit(subprocess.call(sys.argv[2:]))\n")
+        for patch in (mock.patch.object(wsl, "WINDOWS", True),
+                      mock.patch.object(wsl, "COMMAND", [sys.executable, str(fake)]),
+                      mock.patch.object(wsl, "usable", return_value=True),
+                      mock.patch.object(scan, "find", return_value=None)):
+            patch.start()
+            self.addCleanup(patch.stop)
+        wsl.reset()
+        self.addCleanup(wsl.reset)
+
+    def test_detects_and_runs_linux_tools(self):
+        wsl.prime([self.tool, self.missing])
+        self.assertTrue(scan.available(self.tool))
+        self.assertFalse(scan.available(self.missing))
+        self.assertEqual(scan.launch(self.tool, ""), 0)
+
+    def test_install_goes_through_wsl(self):
+        self.assertEqual(installer.plan(self.tool)[-4:],
+                         ["sudo", "apt-get", "install", "coreutils"])
+        self.assertEqual(installer.label(self.tool), "(WSL)")
+
+    def test_explains_setup_without_wsl(self):
+        with mock.patch.object(wsl, "usable", return_value=False):
+            self.assertIsNone(installer.plan(self.tool))
+            self.assertIn("wsl --install", installer.explain(self.tool))
 
 
 class MenuTests(unittest.TestCase):

@@ -6,7 +6,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+import wsl
+
 TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
+# Programs that go by a different command name on some systems.
+ALIASES = {"upx-ucl": "upx"}
 
 
 def runner(suffix):
@@ -82,7 +86,8 @@ def extra_dirs():
             dirs.append(Path(local) / "Microsoft" / "WinGet" / "Links")
         for key in ("ProgramFiles", "ProgramFiles(x86)"):
             if os.environ.get(key):
-                dirs += [Path(os.environ[key]) / n for n in ("Nmap", "Wireshark")]
+                dirs += [Path(os.environ[key]) / n for n in
+                         ("Nmap", "Wireshark", "NASM", "Cppcheck", "Suricata")]
     else:
         dirs += [Path("/usr/sbin"), Path("/sbin")]
     return [str(d) for d in dirs]
@@ -90,8 +95,13 @@ def extra_dirs():
 
 def find(binary):
     """Full path to an installed program, or None."""
-    return shutil.which(binary) or shutil.which(
-        binary, path=os.pathsep.join(extra_dirs()))
+    names = [binary] + ([ALIASES[binary]] if binary in ALIASES else [])
+    for path in (None, os.pathsep.join(extra_dirs())):
+        for name in names:
+            found = shutil.which(name, path=path)
+            if found:
+                return found
+    return None
 
 
 def add_local(tools):
@@ -121,11 +131,28 @@ def add_local(tools):
 
 
 def available(tool):
-    return "path" in tool or find(tool["binary"]) is not None
+    if "path" in tool or find(tool["binary"]):
+        return True
+    return wsl.needed(tool) and wsl.installed(tool)
 
 
-def launch(tool, args):
+def launch_wsl(tool, args, admin):
+    """Run a Linux tool from Windows."""
+    try:
+        if isinstance(args, str):
+            args = shlex.split(args)
+        return subprocess.call(wsl.run_command(tool, args, admin))
+    except (OSError, ValueError) as error:
+        print(f"  Could not run: {error}")
+    except KeyboardInterrupt:
+        print("\n  Stopped.")
+    return 1
+
+
+def launch(tool, args, admin=False):
     """Run a tool. args is a list, or the raw text typed in the menu."""
+    if wsl.needed(tool) and not find(tool["binary"]) and wsl.installed(tool):
+        return launch_wsl(tool, args, admin)
     windows = os.name == "nt"
     path = tool.get("path")
     if path:
