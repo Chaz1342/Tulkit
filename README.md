@@ -116,3 +116,7 @@ kits, credential stealers or denial-of-service tools.
 
 Only test systems you own or have written permission to test. Each tool has its own
 license. tulkit itself is MIT licensed.
+\
+
+## Claude
+Claude was used in ai debugging. Sorry since i am fairly new to coding i used it so with something delicate like this i didn't want to mess it up.
