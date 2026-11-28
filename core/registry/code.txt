@@ -13,5 +13,5 @@ njsscan|njsscan|pipx:njsscan|https://github.com/ajinabraham/njsscan|Node.js stat
 flawfinder|flawfinder|pipx:flawfinder|https://github.com/david-a-wheeler/flawfinder|C and C++ static analysis
 cve-bin-tool|cve-bin-tool|pipx:cve-bin-tool|https://github.com/intel/cve-bin-tool|Find known CVEs in binaries
 slither|slither|pipx:slither-analyzer|https://github.com/crytic/slither|Smart contract analysis
-cppcheck|cppcheck|apt:cppcheck|https://cppcheck.sourceforge.io|C and C++ static analysis
-shellcheck|shellcheck|apt:shellcheck|https://www.shellcheck.net|Shell script analysis
+cppcheck|cppcheck|apt:cppcheck,winget:Cppcheck.Cppcheck|https://cppcheck.sourceforge.io|C and C++ static analysis
+shellcheck|shellcheck|apt:shellcheck,winget:koalaman.shellcheck|https://www.shellcheck.net|Shell script analysis

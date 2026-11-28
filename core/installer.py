@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 import scan
+import wsl
 
 # Order of preference when a tool offers more than one way to install.
 MANAGERS = ("winget", "apt", "pipx", "go")
@@ -38,6 +39,10 @@ def prefix(manager):
 
 def plan(tool):
     """The full command that would install this tool here, or None."""
+    if wsl.needed(tool):
+        if not wsl.usable():
+            return None
+        return wsl.install_commands(tool["install"]["apt"])[-1]
     for manager in MANAGERS:
         if manager in tool["install"]:
             command = prefix(manager)
@@ -46,13 +51,30 @@ def plan(tool):
     return None
 
 
+def label(tool):
+    """A short note for tools that need something extra, else an empty string."""
+    if "path" in tool:
+        return ""
+    if not tool["install"]:
+        return "(manual)"
+    if wsl.needed(tool):
+        return "(WSL)"
+    return ""
+
+
 def explain(tool):
     """Why a tool can't be installed automatically, and what to do."""
-    lines = ["No automatic install for this system."]
-    for manager in MANAGERS:
-        if manager in tool["install"]:
-            lines.append(HINTS[manager])
-    lines.append(f"Project page: {tool['url']}")
+    page = f"Project page: {tool['url']}"
+    if not tool["install"]:
+        lines = ["This tool has no package tulkit can install.",
+                 "Follow the install steps on its project page.", page]
+    elif wsl.needed(tool):
+        lines = ["This is a Linux tool. tulkit can install it through WSL.",
+                 wsl.SETUP.replace("\n", "\n  "), "Then rescan or restart tulkit.", page]
+    else:
+        lines = ["The installer for this tool is missing."]
+        lines += [HINTS[m] for m in MANAGERS if m in tool["install"]]
+        lines.append(page)
     return "\n  ".join(lines)
 
 
@@ -64,7 +86,11 @@ def install(tool, assume_yes=False):
     if not command:
         print("  " + explain(tool))
         return 1
-    print("  Will run:", " ".join(command))
+    commands = [command]
+    if wsl.needed(tool):
+        commands = wsl.install_commands(tool["install"]["apt"])
+    for step in commands:
+        print("  Will run:", " ".join(step))
     if not assume_yes:
         try:
             answer = input("  Continue? [y/N] ")
@@ -74,13 +100,17 @@ def install(tool, assume_yes=False):
             print("  Cancelled.")
             return 1
     try:
-        code = subprocess.call(command)
+        for step in commands:
+            code = subprocess.call(step)
+            if code:
+                break
     except OSError as error:
         print(f"  Could not start the installer: {error}")
         return 1
+    wsl.reset()
     if code:
         print(f"\n  The installer exited with code {code}. See its message above.")
-    elif scan.find(tool["binary"]):
+    elif scan.available(tool):
         print(f"\n  Ready: {tool['name']}")
     else:
         print(f"\n  Installer finished, but '{tool['binary']}' was not found on PATH.\n"

@@ -3,7 +3,7 @@ nmap|nmap|apt:nmap,winget:Insecure.Nmap|https://nmap.org|Port and service scanne
 masscan|masscan|apt:masscan|https://github.com/robertdavidgraham/masscan|Fast port scanner
 naabu|naabu|go:github.com/projectdiscovery/naabu/v2/cmd/naabu@latest|https://github.com/projectdiscovery/naabu|Port scanner in Go
 wireshark|wireshark|apt:wireshark,winget:WiresharkFoundation.Wireshark|https://www.wireshark.org|Packet analyzer GUI
-tshark|tshark|apt:tshark|https://www.wireshark.org|Packet analyzer CLI
+tshark|tshark|apt:tshark,winget:WiresharkFoundation.Wireshark|https://www.wireshark.org|Packet analyzer CLI
 tcpdump|tcpdump|apt:tcpdump|https://www.tcpdump.org|Packet capture
 ngrep|ngrep|apt:ngrep|https://github.com/jpr5/ngrep|Grep for network traffic
 netcat|nc|apt:netcat-openbsd|https://man.openbsd.org/nc.1|Read and write network connections
@@ -19,7 +19,7 @@ nbtscan|nbtscan|apt:nbtscan|https://github.com/resurrecting-open-source-projects
 onesixtyone|onesixtyone|apt:onesixtyone|https://github.com/trailofbits/onesixtyone|SNMP scanner
 ike-scan|ike-scan|apt:ike-scan|https://github.com/royhills/ike-scan|IPsec VPN discovery
 snmpwalk|snmpwalk|apt:snmp|https://www.net-snmp.org|SNMP queries
-ncat|ncat|apt:ncat|https://nmap.org/ncat/|Nmap's netcat
+ncat|ncat|apt:ncat,winget:Insecure.Nmap|https://nmap.org/ncat/|Nmap's netcat
 iftop|iftop|apt:iftop|https://pdw.ex-parrot.com/iftop/|Bandwidth by connection
 nethogs|nethogs|apt:nethogs|https://github.com/raboof/nethogs|Bandwidth by process
 zmap|zmap|apt:zmap|https://zmap.io|Internet-scale scanner

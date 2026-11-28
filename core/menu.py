@@ -7,6 +7,7 @@ import webbrowser
 import banner
 import installer
 import scan
+import wsl
 
 
 def size():
@@ -94,6 +95,8 @@ class Menu:
             for number, tool in enumerate(shown, first + 1):
                 mark = "+" if scan.available(tool) else " "
                 where = f"[{tool['category']}] " if show_category else ""
+                if installer.label(tool):
+                    where += installer.label(tool) + " "
                 print(fit(f"  [{number:>3}] {mark} {tool['name']:<{width}}  "
                           f"{where}{tool['desc']}"))
             if not items:
@@ -104,7 +107,9 @@ class Menu:
             answer = self.ask().lower()
             if answer == "0":
                 return
-            if answer == "n":
+            if not answer:
+                wsl.reset()
+            elif answer == "n":
                 page = (page + 1) % pages
             elif answer == "p":
                 page = (page - 1) % pages
@@ -129,11 +134,21 @@ class Menu:
                 command = installer.plan(tool)
                 print(f"  Website:   {tool['url']}")
                 print(f"  Status:    {'ready' if ready else 'not found'}")
-                print("  Install:   "
-                      f"{' '.join(command) if command else 'see website'}\n")
+                if command:
+                    how = " ".join(command)
+                elif wsl.needed(tool):
+                    how = "needs WSL (choose Install for steps)"
+                elif not tool["install"]:
+                    how = "manual, see website"
+                else:
+                    how = "installer missing (choose Install for help)"
+                print(f"  Install:   {how}\n")
                 actions["1"] = ("Install", installer.install)
                 actions["2"] = ("Run", self.launch)
                 actions["3"] = ("Open website", open_site)
+                if wsl.needed(tool) and ready:
+                    actions["4"] = ("Run with sudo (some tools need it)",
+                                    self.launch_admin)
             for key, (label, _) in actions.items():
                 print(f"  [{key}] {label}")
             print("  [0] Back")
@@ -149,13 +164,16 @@ class Menu:
                     print("\n  Cancelled.")
                 self.pause()
 
-    def launch(self, tool):
+    def launch_admin(self, tool):
+        self.launch(tool, admin=True)
+
+    def launch(self, tool, admin=False):
         if not scan.available(tool):
             print("  Not installed yet. Choose Install first.")
             return
         text = input(f"  Arguments for {tool['name']} (Enter for none): ")
         print()
-        code = scan.launch(tool, text)
+        code = scan.launch(tool, text, admin)
         print(f"\n  Finished (exit code {code}).")
 
 
@@ -172,12 +190,17 @@ def matches(tool, term):
 
 def doctor(load):
     """Show what this computer can install and run."""
+    wsl.reset()
     tools, errors, _ = load()
     print(f"  Python     {sys.version.split()[0]}")
     for manager in installer.MANAGERS:
         usable = installer.prefix(manager) is not None
         note = "found" if usable else "missing - " + installer.HINTS[manager]
         print(f"  {manager:<10} {note}")
+    if wsl.WINDOWS:
+        note = ("ready, used for Linux tools" if wsl.usable()
+                else "not ready\n  " + wsl.SETUP.replace("\n", "\n  "))
+        print(f"  {'WSL':<10} {note}")
     local = sum("path" in t for t in tools.values())
     ready = sum(map(scan.available, tools.values()))
     print(f"\n  Catalog tools: {len(tools) - local}")

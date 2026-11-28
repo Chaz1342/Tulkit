@@ -1,5 +1,5 @@
 # name | command | install (manager:package, or -) | url | description
-amass|amass|-|https://github.com/owasp-amass/amass|Attack surface mapping
+amass|amass|winget:OWASP.Amass|https://github.com/owasp-amass/amass|Attack surface mapping
 subfinder|subfinder|go:github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest|https://github.com/projectdiscovery/subfinder|Passive subdomain discovery
 httpx|httpx|go:github.com/projectdiscovery/httpx/cmd/httpx@latest|https://github.com/projectdiscovery/httpx|HTTP probing
 dnsx|dnsx|go:github.com/projectdiscovery/dnsx/cmd/dnsx@latest|https://github.com/projectdiscovery/dnsx|DNS toolkit
