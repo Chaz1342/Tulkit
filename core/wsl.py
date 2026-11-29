@@ -53,8 +53,11 @@ def usable():
 
 
 def needed(tool):
-    """True if, on Windows, this tool is only packaged for Linux."""
-    return (WINDOWS and "path" not in tool
+    """True if, on Windows, this tool is only packaged for Linux.
+
+    Boot tools are left out: WSL generally can't see USB drives.
+    """
+    return (WINDOWS and "path" not in tool and tool.get("category") != "boot"
             and set(tool.get("install", ())) == {"apt"})
 
 

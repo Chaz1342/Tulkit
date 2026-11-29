@@ -51,6 +51,13 @@ def plan(tool):
     return None
 
 
+def unsupported(tool):
+    """True for a boot tool that has no package for this operating system."""
+    native = "winget" if wsl.WINDOWS else "apt"
+    return (tool.get("category") == "boot" and bool(tool["install"])
+            and native not in tool["install"])
+
+
 def label(tool):
     """A short note for tools that need something extra, else an empty string."""
     if "path" in tool:
@@ -68,6 +75,9 @@ def explain(tool):
     if not tool["install"]:
         lines = ["This tool has no package tulkit can install.",
                  "Follow the install steps on its project page.", page]
+    elif unsupported(tool):
+        lines = ["tulkit has no package for this tool on this system.",
+                 "Check its project page for your options.", page]
     elif wsl.needed(tool):
         lines = ["This is a Linux tool. tulkit can install it through WSL.",
                  wsl.SETUP.replace("\n", "\n  "), "Then rescan or restart tulkit.", page]

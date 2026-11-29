@@ -2,7 +2,7 @@
 
 The tool collection that houses all of your needs, Tulkit.
 
-A menu for security tools: browse a catalog of 232 tools in 11 categories, install
+A menu for security and USB boot tools: browse a catalog of 241 tools in 12 categories, install
 them, run them, and add your own scripts by dropping files into a folder.
 
 tulkit does not bundle the catalog tools. It installs each one from its usual package
@@ -61,6 +61,23 @@ and wireless and USB hardware tools generally won't see your adapters.
 Distributions such as Arch have no apt, so use pipx, Go or your own package manager.
 Package availability varies between releases. Some desktop apps don't add a command
 to PATH, so they show as "not found" even when installed: open them from the Start menu.
+
+## USB boot drives and ISOs
+
+The `boot` category has tools that write an operating system to a USB drive, such as
+Rufus, Ventoy and balenaEtcher. Linux-only ones don't run through WSL, and tools
+without a package for your system link to their project page.
+
+`get-iso` (in the same category) gets the ISO. Run it and pick a system, or pass a
+name and an optional folder (the default is your Downloads folder):
+
+    tulkit run get-iso debian
+
+- Debian, Kali and Arch download here and are kept only if the checksum matches the
+  project's published list. Signatures are not checked.
+- Windows, Ubuntu, Mint, Fedora, EndeavourOS and Pop!_OS open the official download page.
+
+Writing an image erases the USB drive, so check which drive you selected.
 
 ## Add your own tools
 

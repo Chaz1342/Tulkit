@@ -1,0 +1,10 @@
+# name | command | install (manager:package, or -) | url | description
+rufus|rufus|winget:Rufus.Rufus|https://rufus.ie|Write an ISO to a USB drive (Windows)
+ventoy|Ventoy2Disk|winget:Ventoy.Ventoy|https://www.ventoy.net|Multi-boot USB: set up once, then copy ISOs onto it
+balena-etcher|balenaEtcher|winget:Balena.Etcher|https://etcher.balena.io|Flash images to USB drives and SD cards
+rpi-imager|rpi-imager|apt:rpi-imager,winget:RaspberryPiFoundation.RaspberryPiImager|https://www.raspberrypi.com/software/|Write Raspberry Pi systems to SD cards
+fedora-media-writer|mediawriter|winget:Fedora.FedoraMediaWriter|https://github.com/FedoraQt/MediaWriter|Download Fedora and write it to a USB drive
+media-creation-tool|MediaCreationTool|winget:Microsoft.MediaCreationTool|https://www.microsoft.com/software-download/windows11|Official Windows 11 USB or ISO maker (free, closed source)
+gnome-disks|gnome-disks|apt:gnome-disk-utility|https://apps.gnome.org/DiskUtility/|Restore disk images to drives (Linux)
+usb-creator|usb-creator-gtk|apt:usb-creator-gtk|https://launchpad.net/usb-creator|Ubuntu Startup Disk Creator (Linux)
+gparted|gparted|apt:gparted|https://gparted.org|Partition editor (Linux)

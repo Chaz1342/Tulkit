@@ -9,6 +9,10 @@ from pathlib import Path
 import wsl
 
 TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
+# Windows programs that ask for administrator rights and need their own folder.
+OWN_FOLDER = {"Ventoy2Disk"}
+# Windows error: "The requested operation requires elevation".
+NEEDS_ADMIN = 740
 # Programs that go by a different command name on some systems.
 ALIASES = {"upx-ucl": "upx"}
 
@@ -149,6 +153,18 @@ def launch_wsl(tool, args, admin):
     return 1
 
 
+def elevate(target, text, folder):
+    """Start a Windows program as administrator. Windows asks the user first."""
+    import ctypes
+    result = ctypes.windll.shell32.ShellExecuteW(
+        None, "runas", target, text, folder and str(folder), 1)
+    if result > 32:
+        print("  Started as administrator in its own window.")
+        return 0
+    print("  Not started: administrator permission was not given.")
+    return 1
+
+
 def launch(tool, args, admin=False):
     """Run a tool. args is a list, or the raw text typed in the menu."""
     if wsl.needed(tool) and not find(tool["binary"]) and wsl.installed(tool):
@@ -164,6 +180,10 @@ def launch(tool, args, admin=False):
         if not target:
             print("  Not installed (or not on your PATH).")
             return 1
+        if windows and tool["binary"] in OWN_FOLDER:
+            # winget puts a link on PATH, but the program needs the files beside it.
+            target = os.path.realpath(target)
+            folder = os.path.dirname(target)
     try:
         if windows:
             text = args if isinstance(args, str) else subprocess.list2cmdline(args)
@@ -177,6 +197,8 @@ def launch(tool, args, admin=False):
             command = [*prefix, target, *args]
         return subprocess.call(command, cwd=folder)
     except (OSError, ValueError) as error:
+        if windows and getattr(error, "winerror", None) == NEEDS_ADMIN:
+            return elevate(target, text, folder)
         print(f"  Could not run: {error}")
     except KeyboardInterrupt:
         print("\n  Stopped.")

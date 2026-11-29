@@ -1,4 +1,6 @@
 import contextlib
+import hashlib
+import importlib.util
 import io
 import json
 import os
@@ -226,6 +228,110 @@ class ToolScreenTests(TempFolder):
         self.assertNotIn("Install", text)
         self.assertIn("[1] Run", text)
         self.assertIn("[2] Open website", text)
+
+
+def load_get_iso():
+    spec = importlib.util.spec_from_file_location(
+        "get_iso", ROOT / "tools" / "boot" / "get-iso.py")
+    module = importlib.util.module_from_spec(spec)
+    with mock.patch.object(sys, "dont_write_bytecode", True):
+        spec.loader.exec_module(module)
+    return module
+
+
+class FakeResponse(io.BytesIO):
+    def __init__(self, data):
+        super().__init__(data)
+        self.headers = {"Content-Length": str(len(data))}
+
+
+class GetIsoTests(TempFolder):
+    name = "debian-13.8.0-amd64-netinst.iso"
+    data = b"pretend iso" * 1000
+
+    def setUp(self):
+        super().setUp()
+        self.iso = load_get_iso()
+
+    def download(self, served, answer="y"):
+        digest = hashlib.sha512(self.data).hexdigest()
+        sums = f"{digest}  {self.name}\n".encode()
+
+        def fetch(url):
+            return FakeResponse(sums if url.endswith("SUMS") else served)
+
+        with mock.patch.object(self.iso, "fetch", fetch), \
+                mock.patch("builtins.input", return_value=answer), \
+                contextlib.redirect_stdout(io.StringIO()):
+            return self.iso.main(["debian", str(self.dir)])
+
+    def test_good_download_is_kept(self):
+        self.assertEqual(self.download(self.data), 0)
+        self.assertEqual((self.dir / self.name).read_bytes(), self.data)
+        self.assertEqual(self.download(b"unused"), 0)  # verifies, no re-download
+
+    def test_bad_download_is_deleted(self):
+        self.assertEqual(self.download(b"tampered"), 1)
+        self.assertEqual(list(self.dir.iterdir()), [])
+
+    def test_nothing_downloads_without_a_yes(self):
+        self.assertEqual(self.download(self.data, answer=""), 1)
+        self.assertEqual(list(self.dir.iterdir()), [])
+
+    def test_picks_only_the_wanted_file(self):
+        digest = "a" * 64
+        for key, name in (
+                ("kali", "kali-linux-2026.3-installer-amd64.iso"),
+                ("arch", "archlinux-2026.11.01-x86_64.iso"),
+                ("debian", self.name)):
+            pattern = self.iso.DOWNLOADS[key][3]
+            sums = f"{digest}  ../{name}\n{digest}  other.iso\n{digest} *{name}\n"
+            self.assertEqual(self.iso.pick(sums, pattern), (name, digest))
+            self.assertIn(name, self.iso.address(key, name))
+        self.assertIn("/iso/2026.11.01/", self.iso.address(
+            "arch", "archlinux-2026.11.01-x86_64.iso"))
+
+    def test_other_systems_open_the_official_page(self):
+        with mock.patch.object(self.iso.webbrowser, "open") as browser, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.iso.main(["windows11"]), 0)
+        self.assertIn("microsoft.com", browser.call_args[0][0])
+
+    def test_network_failure_is_reported(self):
+        with mock.patch.object(self.iso, "fetch", side_effect=OSError("offline")), \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(self.iso.main(["kali", str(self.dir)]), 1)
+        self.assertIn("offline", output.getvalue())
+
+
+class BootToolTests(unittest.TestCase):
+    tool = {"name": "g", "binary": "g", "url": "https://example.com",
+            "category": "boot", "install": {"apt": "g"}}
+
+    def test_linux_boot_tools_skip_wsl(self):
+        with mock.patch.object(wsl, "WINDOWS", True):
+            self.assertFalse(wsl.needed(self.tool))
+            self.assertTrue(installer.unsupported(self.tool))
+            self.assertIn("no package", installer.explain(self.tool))
+
+    def test_windows_boot_tools_on_linux(self):
+        tool = dict(self.tool, install={"winget": "A.B"})
+        with mock.patch.object(wsl, "WINDOWS", False):
+            self.assertTrue(installer.unsupported(tool))
+            self.assertFalse(installer.unsupported(self.tool))
+
+    def test_asks_for_admin_when_windows_requires_it(self):
+        error = OSError("needs elevation")
+        error.winerror = scan.NEEDS_ADMIN
+        tool = dict(self.tool, binary="rufus", install={"winget": "Rufus.Rufus"})
+        with mock.patch.object(scan, "os") as fake_os, \
+                mock.patch.object(scan.wsl, "needed", return_value=False), \
+                mock.patch.object(scan, "find", return_value="rufus.exe"), \
+                mock.patch.object(scan.subprocess, "call", side_effect=error), \
+                mock.patch.object(scan, "elevate", return_value=0) as elevate:
+            fake_os.name = "nt"
+            self.assertEqual(scan.launch(tool, ""), 0)
+        elevate.assert_called_once_with("rufus.exe", "", None)
 
 
 class MenuTests(unittest.TestCase):

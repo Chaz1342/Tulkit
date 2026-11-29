@@ -141,6 +141,8 @@ class Menu:
                         how = "needs WSL (choose Install for steps)"
                     elif not tool["install"]:
                         how = "manual, see website"
+                    elif installer.unsupported(tool):
+                        how = "no package for this system, see website"
                     else:
                         how = "installer missing (choose Install for help)"
                     print(f"  Install:   {how}")
